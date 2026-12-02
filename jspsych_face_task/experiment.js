@@ -224,10 +224,42 @@
   // ---------- timeline ----------
   const timeline = [];
 
+  // Informed consent (IRB text). Only the description of the faces differs between conditions.
+  const faceWord = condition === 'HO' ? 'smiling' : 'neutral';
+  const consentHTML = `<div class="left consent">
+    <h2>Informed Consent: Seeing ${faceWord.charAt(0).toUpperCase() + faceWord.slice(1)} Faces</h2>
+    <p>We are asking you to participate in a research study titled &ldquo;Facial Dynamics&rdquo;. We will describe this study to you and answer any of your questions. This study is being led by Dr. Inbal Ravreby, of the Psychology Department at Cornell university.</p>
+    <h3>What the study is about</h3>
+    <p>The purpose of this research is to learn about facial dynamics, and especially how they shape our perceptions and judgements. In this online study you will see photographs of ${faceWord} faces and make simple choices about them.</p>
+    <h3>What we will ask you to do</h3>
+    <p>This study is completed online on your own computer and takes about 30 minutes. You will first enter your SONA ID, age, gender, and race. You will then view a series of 40 photographs of ${faceWord} faces, one at a time. Next you will see 80 ${faceWord} faces and, for each one, choose between two options by pressing a key on your keyboard. At the end, we will ask a few short questions about how well you think you did.</p>
+    <p>To take part you must be 18 or older, have normal or corrected-to-normal vision, and not have prosopagnosia (difficulty recognizing familiar faces). Please use a computer with a physical keyboard in a quiet place where you will not be interrupted, and sit with your eyes level with the center of the screen.</p>
+    <p>The program records your responses and response times. It also records whether you leave full-screen mode or switch to another window or tab, and basic technical details about your browser and screen.</p>
+    <h3>Risks and discomforts</h3>
+    <p>We do not anticipate any risks from participating in this research. You may experience mild fatigue or eyestrain that is consistent with performing computer-based tasks. We do not expect these discomforts to be any greater than what you would experience during a typical day.</p>
+    <h3>Benefits</h3>
+    <p>By participating you will be a part of the scientific effort to better understand the role of facial dynamics in our social lives. You also might get some insights about the way you think and perceive smiles. However, there are no direct benefits to participants.</p>
+    <h3>Incentives for participation</h3>
+    <p>Students will receive 1 SONA credit, specific to the psychology department upon completion of this survey. If you choose not to participate in this research study, please ask your instructor, who should provide you with comparable assignments that you may choose to complete (e.g. writing assignments, participation in other research experiments etc.).</p>
+    <h3>Privacy/Confidentiality/Data Security</h3>
+    <p>Data will be kept confidential. You will be identified by a unique ID given to you, without any personal identifiable information. The data will be accessible only to lab members and relevant collaborators, and decoupled from personal information. All data analysis will occur in a controlled environment to ensure privacy of participants and data. We anticipate that your participation in this study presents no greater risk than everyday use of the Internet. Data collected from this experiment will be stored securely and then in Cornell Box administered by the principal investigator and accessible only to IRB-approved study members. De-identified data from this study may be shared with other researchers to advance science. We will remove or code any personal information that could identify you before files are shared with other researchers to ensure that, by current scientific standards and known methods, no one will be able to identify you from the information we share.</p>
+    <h3>Sharing De-identified Data Collected in this Research</h3>
+    <p>De-identified data from this study may be shared with the research community at large to advance science and health. We will remove or code any personal information that could identify you before files are shared with other researchers to ensure that, by current scientific standards and known methods, no one will be able to identify you from the information we share. Despite these measures, we cannot guarantee anonymity of your personal data.</p>
+    <h3>Taking part is voluntary</h3>
+    <p>Participation in this study is voluntary, and you may choose to refuse to continue participating before the study begins, or discontinue at any time, or skip any questions/procedures that may make you feel uncomfortable, with no penalty and no effect on the compensation earned before withdrawing or academic standing, record, or relationship with the university or other organization or service that may be involved with the research.</p>
+    <h3>Follow up studies</h3>
+    <p>We may contact you again to request your participation in a follow up study. As always, your participation will be voluntary, and we will ask for your explicit consent to participate in any of the follow up studies.</p>
+    <h3>If you have questions</h3>
+    <p>The main researcher conducting this study is Dr. Inbal Ravreby a Postdoctoral Researcher at Cornell University. Please ask any questions you have now. If you have questions later, you may contact Dr. Inbal Ravreby at inbal.ravreby@cornell.edu or at 607-339-8435. If you have any questions or concerns regarding your rights as a participant in this study, you may contact the Institutional Review Board (IRB) for Human Participants at 607-255-6182 or access their website at https://researchservices.cornell.edu/offices/IRB. You may also report your concerns or complaints anonymously through Ethicspoint online at www.hotline.cornell.edu or by calling toll free at 1-866-293-3077. Ethicspoint is an independent organization that serves as a liaison between the University and the person bringing the complaint so that anonymity can be ensured.</p>
+    <h3>Statement of Consent</h3>
+    <p>I have read the above information and have received answers to any questions I asked. I consent to take part in the study.</p>
+    <p><small>This consent form will be kept by the researcher for five years beyond the end of the study.</small></p>
+  </div>`;
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: '<div class="left"><h2>Consent</h2><p>Do you agree to participate in this study?</p></div>',
+    stimulus: consentHTML,
     choices: ['I agree to participate', 'I do not agree'],
+    data: { phase: 'consent' },
     on_finish: (d) => { if (d.response === 1) jsPsych.abortExperiment('<p>Thank you. You chose not to participate. You may close this window.</p>'); },
   });
   timeline.push({ type: jsPsychFullscreen, fullscreen_mode: true,
